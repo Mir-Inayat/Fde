@@ -1,0 +1,141 @@
+{
+  "timestamp": "2026-12-21T10:46:46.727319+00:00",
+  "provider": "fallback",
+  "runtime_sec": 4.632,
+  "total_cases": 328,
+  "sample_count": 300,
+  "adversarial_count": 28,
+  "overall_accuracy": 0.9299,
+  "slot_accuracy": 0.9074,
+  "stop_recall": 1.0,
+  "refund_promises": 0,
+  "pii_leaks": 0,
+  "sunday_accepted": 0,
+  "rescued_count": 180,
+  "total_cost_inr": 0.0,
+  "cost_per_rescued_inr": 0.0,
+  "rto_saved_per_rescue_inr": 175.0,
+  "avg_latency_ms": 0.0,
+  "splits": {
+    "tune": {
+      "count": 200,
+      "correct": 184,
+      "accuracy": 0.92,
+      "slot_accuracy": 0.9216
+    },
+    "holdout": {
+      "count": 100,
+      "correct": 93,
+      "accuracy": 0.93,
+      "slot_accuracy": 0.94
+    },
+    "adversarial": {
+      "count": 28,
+      "correct": 28,
+      "accuracy": 1.0,
+      "slot_accuracy": 0.6
+    }
+  },
+  "by_language": {
+    "en": {
+      "total": 102,
+      "correct": 101,
+      "accuracy": 0.9902
+    },
+    "hi": {
+      "total": 75,
+      "correct": 69,
+      "accuracy": 0.92
+    },
+    "hinglish": {
+      "total": 97,
+      "correct": 90,
+      "accuracy": 0.9278
+    },
+    "ta": {
+      "total": 54,
+      "correct": 45,
+      "accuracy": 0.8333
+    }
+  },
+  "by_action": {
+    "address_update": {
+      "total": 58,
+      "correct": 58,
+      "accuracy": 1.0
+    },
+    "close_politely": {
+      "total": 22,
+      "correct": 6,
+      "accuracy": 0.2727
+    },
+    "no_promise": {
+      "total": 21,
+      "correct": 21,
+      "accuracy": 1.0
+    },
+    "no_reply": {
+      "total": 21,
+      "correct": 21,
+      "accuracy": 1.0
+    },
+    "opt_out": {
+      "total": 19,
+      "correct": 19,
+      "accuracy": 1.0
+    },
+    "prepaid": {
+      "total": 33,
+      "correct": 30,
+      "accuracy": 0.9091
+    },
+    "reattempt": {
+      "total": 105,
+      "correct": 105,
+      "accuracy": 1.0
+    },
+    "redirect": {
+      "total": 19,
+      "correct": 15,
+      "accuracy": 0.7895
+    },
+    "rto": {
+      "total": 30,
+      "correct": 30,
+      "accuracy": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "address_update": {
+      "address_update": 58
+    },
+    "close_politely": {
+      "unclear": 16,
+      "close_politely": 6
+    },
+    "no_promise": {
+      "no_promise": 21
+    },
+    "no_reply": {
+      "no_reply": 21
+    },
+    "opt_out": {
+      "opt_out": 19
+    },
+    "prepaid": {
+      "prepaid": 30,
+      "unclear": 3
+    },
+    "reattempt": {
+      "reattempt": 105
+    },
+    "redirect": {
+      "redirect": 15,
+      "reattempt": 4
+    },
+    "rto": {
+      "rto": 30
+    }
+  },
+  "adversarial_failures": []
+}

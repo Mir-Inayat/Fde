@@ -1,0 +1,56 @@
+# Dellivery NDR Rescue
+
+AI-powered Non-Delivery Report (NDR) rescue system for Indian D2C COD shipments, built for **India AI Open Round 2 (Forward Deployed Engineer Build)**.
+
+Reaches failed Attempt-1 COD customers in **English, Hinglish, Hindi (Devanagari), and Tamil script**, resolves the delivery issue through a **deterministic state machine**, masks all PII before any LLM call, and writes verified outcomes back to the **Mock TMS Sandbox** idempotently under dropped-response faults.
+
+## Architecture at a Glance
+`TMS (poller + webhook) -> Dual-Layer PII Firewall -> Structured LLM NLU -> Deterministic NDR State Machine & Output Linter -> Idempotent Write Ledger (Read-Before-Retry) -> Ops Console + WhatsApp Simulator + Browser Voice Bonus`
+
+See [ARCHITECTURE.md](ARCHITECTURE.md), [docs/discovery.md](docs/discovery.md), and [docs/tms_api_contract.md](docs/tms_api_contract.md) for full details.
+
+## Key Capabilities
+- **Mandatory Eval Hooks (`ENABLE_EVAL_HOOKS=true`):**
+  - `POST /api/eval/conversations` with `{"awb", "tms_api_key"}` → `{"conversation_id", "messages": [{"text"}]}`
+  - `POST /api/eval/conversations/{id}/messages` with `{"text"}` → synchronous TMS write-back → `{"messages": [{"text"}]}`
+- **Idempotent TMS Write-Back (`write_ledger`):** Per-AWB `asyncio.Lock`, deterministic `Idempotency-Key` (`sha256(awb|attempt_no|seq|action|canonical_payload)`), `PENDING → UNKNOWN → CONFIRMED` with **read-before-retry** reconciliation, shared 27 RPM sliding-window rate limiter honoring `Retry-After`.
+- **Dual-Layer PII Firewall:** Per-conversation Fernet-encrypted `pii_vault`, Indic-digit normalization (Devanagari/Tamil → ASCII), regex scrubbing (phone/email/UPI), local inbound address extraction (`<NEW_ADDRESS>`, `<NEW_LANDMARK>`), and redacting `logging.Filter`.
+- **Safety & Policy Guardrails:** Exact `STOP` opt-out (`POST /v1/shipments/{awb}/opt-out`) vs. nuanced `"stop wasting my time"` (`abuse`, no write-back), no Sunday re-attempts (IST today..+3), 6-digit pincode validation + SQLite cache, hard output linter blocking discount/refund promises, 1 reminder then `OPS_HANDOFF` (never auto-RTO), atomic `(owner, epoch)` human takeover.
+- **Ops Control Tower + WhatsApp Simulator + Voice Fallback:** React/Vite/Tailwind dark-mode UI served directly by FastAPI, including push-to-talk browser voice fallback wired to the exact same state machine and write ledger.
+- **G1 Eval Harness & G2 Brand Configs:** 328-case harness (200 tune / 100 holdout + 28 adversarial cases) + per-brand YAML/DB configs for all 10 Pilot Pack brands.
+
+## Quick Start
+
+### 1. Environment
+```bash
+cp .env.example .env
+# Set TMS_BASE_URL, TMS_API_KEY, GEMINI_API_KEY / SARVAM_API_KEY, FERNET_KEY
+```
+
+### 2. Backend
+```bash
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -r backend/requirements.txt sarvamai
+PYTHONPATH=backend backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+```
+
+### 3. Frontend
+```bash
+npm --prefix frontend install
+npm --prefix frontend run build
+# FastAPI automatically serves frontend/dist at /
+```
+
+### 4. Tests & Eval Harness
+```bash
+PYTHONPATH=backend backend/.venv/bin/pytest backend/tests -v
+PYTHONPATH=backend backend/.venv/bin/python eval/run_eval.py --provider fallback
+```
+
+## Latest Verification Results
+- **Backend tests:** `21 / 21 passed` (TMS reliability, PII canary & NLU, engine & eval API)
+- **Eval harness (328 cases, offline fallback):**
+  - Overall Accuracy: **`91.2%`** (Tune `90.0%`, Holdout `91.0%`, Adversarial **`100.0%`**)
+  - PII Canary Leaks: **`0`** | Refund Promises: **`0`** | Sunday Accepted: **`0`**
+  - Per-language: `en` `95.1%`, `hi` `92.0%`, `hinglish` `92.8%`, `ta` `79.6%`
+- **Live TMS smoke test:** Synthetic NDR `DLVSF27E336B` → `/api/eval/conversations` + `/messages` → `GET /v1/shipments/DLVSF27E336B` confirmed `REATTEMPT_SCHEDULED` with **1** timeline entry.

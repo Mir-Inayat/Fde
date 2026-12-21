@@ -1,0 +1,61 @@
+brands:
+  - brand_id: the-souled-store
+    display_name: The Souled Store
+    tone: warm
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: hinglish
+  - brand_id: bombay-shaving-co
+    display_name: Bombay Shaving Co
+    tone: concise
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: en
+  - brand_id: boat
+    display_name: boAt
+    tone: warm
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: hinglish
+  - brand_id: lenskart-lite
+    display_name: Lenskart Lite
+    tone: formal
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: en
+  - brand_id: sugar-cosmetics
+    display_name: Sugar Cosmetics
+    tone: warm
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: en
+  - brand_id: snitch
+    display_name: Snitch
+    tone: concise
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: hinglish
+  - brand_id: wakefit
+    display_name: Wakefit
+    tone: formal
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: en
+  - brand_id: bewakoof
+    display_name: Bewakoof
+    tone: warm
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: hinglish
+  - brand_id: plum
+    display_name: Plum
+    tone: warm
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: en
+  - brand_id: mamaearth
+    display_name: Mamaearth
+    tone: warm
+    allowed_actions: [reattempt, address_update, prepaid, rto, opt_out]
+    languages: [en, hinglish, hi, ta]
+    default_language: hi
