@@ -54,3 +54,22 @@ PYTHONPATH=backend backend/.venv/bin/python eval/run_eval.py --provider fallback
   - PII Canary Leaks: **`0`** | Refund Promises: **`0`** | Sunday Accepted: **`0`**
   - Per-language: `en` `95.1%`, `hi` `92.0%`, `hinglish` `92.8%`, `ta` `79.6%`
 - **Live TMS smoke test:** Synthetic NDR `DLVSF27E336B` → `/api/eval/conversations` + `/messages` → `GET /v1/shipments/DLVSF27E336B` confirmed `REATTEMPT_SCHEDULED` with **1** timeline entry.
+
+## UI & Control Tower Preview
+
+> Recorded walkthrough: [`docs/demo/ndr_rescue_qa_walkthrough.webm`](docs/demo/ndr_rescue_qa_walkthrough.webm) (1440×900, live Neon PostgreSQL + `sarvam-105b` + Mock TMS Sandbox).
+
+### 1. Ops Control Tower (KPI Strip, Filters & Live NDR Queue)
+![Ops Control Tower](docs/screenshots/01_ops_control_tower.png)
+
+### 2. Shipment Drawer (Masked Transcript, Take Over, Timeline & Write Ledger)
+![Ops Drawer Takeover and Write Ledger](docs/screenshots/02_ops_drawer_takeover_ledger.png)
+
+### 3. Push-to-Talk Voice Fallback Modal (Bonus)
+![Voice Fallback Modal](docs/screenshots/03_voice_fallback_modal.png)
+
+### 4. WhatsApp Customer Simulator & Live Zero-PII Firewall Inspector
+![WhatsApp Simulator and PII Firewall](docs/screenshots/04_whatsapp_simulator_pii.png)
+
+### 5. Brand Policies & 328-Case Eval Scorecard (Confusion Matrix)
+![Brands and Eval Scorecard](docs/screenshots/05_brands_and_eval.png)

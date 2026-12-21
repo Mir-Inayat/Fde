@@ -587,8 +587,12 @@ export function OpsConsole() {
                               </span>
                             </div>
                             {(ev.detail || ev.summary || ev.actor) && (
-                              <p className="truncate text-[11px] text-slate-400">
-                                {ev.detail || ev.summary || `by ${ev.actor}`}
+                              <p className="truncate font-mono-id text-[10px] text-slate-400">
+                                {typeof ev.detail === 'object' && ev.detail !== null
+                                  ? Object.entries(ev.detail as Record<string, unknown>)
+                                      .map(([k, v]) => `${k}=${String(v)}`)
+                                      .join(' · ')
+                                  : ev.detail || ev.summary || `by ${ev.actor}`}
                               </p>
                             )}
                           </div>

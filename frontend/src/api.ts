@@ -61,22 +61,32 @@ export const api = {
     return request<{ items: ConversationSummary[] }>(`/api/ops/conversations${qs ? `?${qs}` : ''}`);
   },
 
-  getConversation(id: string): Promise<ConversationDetailResponse> {
-    return request<ConversationDetailResponse>(`/api/ops/conversations/${encodeURIComponent(id)}`);
+  async getConversation(id: string): Promise<ConversationDetailResponse> {
+    const raw = await request<ConversationDetailResponse & { write_ledger?: LedgerRow[] }>(
+      `/api/ops/conversations/${encodeURIComponent(id)}`,
+    );
+    return {
+      ...raw,
+      ledger: raw.ledger ?? raw.write_ledger ?? [],
+      timeline: raw.timeline ?? [],
+      messages: raw.messages ?? [],
+    };
   },
 
-  takeoverConversation(id: string): Promise<{ conversation: ConversationSummary }> {
-    return request<{ conversation: ConversationSummary }>(
+  async takeoverConversation(id: string): Promise<{ conversation: ConversationSummary }> {
+    const raw = await request<Record<string, unknown>>(
       `/api/ops/conversations/${encodeURIComponent(id)}/takeover`,
       { method: 'POST' },
     );
+    return { conversation: ((raw.conversation as ConversationSummary) ?? (raw as unknown as ConversationSummary)) };
   },
 
-  releaseConversation(id: string): Promise<{ conversation: ConversationSummary }> {
-    return request<{ conversation: ConversationSummary }>(
+  async releaseConversation(id: string): Promise<{ conversation: ConversationSummary }> {
+    const raw = await request<Record<string, unknown>>(
       `/api/ops/conversations/${encodeURIComponent(id)}/release`,
       { method: 'POST' },
     );
+    return { conversation: ((raw.conversation as ConversationSummary) ?? (raw as unknown as ConversationSummary)) };
   },
 
   replyAsOperator(id: string, text: string): Promise<{ message: ChatMessage }> {
@@ -111,8 +121,9 @@ export const api = {
     });
   },
 
-  getEvalResults(): Promise<EvalResults> {
-    return request<EvalResults>('/api/ops/eval-results');
+  async getEvalResults(): Promise<EvalResults> {
+    const raw = await request<EvalResults & { available?: boolean; results?: EvalResults }>('/api/ops/eval-results');
+    return raw.results ?? raw;
   },
 
   createSandboxNdr(payload: {

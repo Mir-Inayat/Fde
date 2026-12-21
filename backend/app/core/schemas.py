@@ -63,6 +63,7 @@ class ConversationTurnResult(BaseModel):
     messages: list[dict[str, str]]
     action_taken: Optional[str] = None
     write_status: Optional[str] = None
+    masked_text: Optional[str] = None
     nlu: Optional[NLUResult] = None
 
 

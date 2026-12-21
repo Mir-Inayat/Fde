@@ -118,7 +118,20 @@ async def send_chat_message(conversation_id: str, body: ChatMessageRequest) -> d
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except TMSClientError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
-    return turn.model_dump()
+    payload = turn.model_dump()
+    if not payload.get("masked_text"):
+        conn = await connect_db()
+        try:
+            cur = await conn.execute(
+                "SELECT masked_text FROM messages WHERE conversation_id = ? AND role = 'customer' ORDER BY id DESC LIMIT 1",
+                (conversation_id,),
+            )
+            row = await cur.fetchone()
+            if row and row["masked_text"]:
+                payload["masked_text"] = row["masked_text"]
+        finally:
+            await conn.close()
+    return payload
 
 
 @router.post("/api/webhooks/tms")
