@@ -1,32 +1,32 @@
 {
-  "timestamp": "2026-12-21T10:46:46.727319+00:00",
+  "timestamp": "2026-12-21T11:29:56.433679+00:00",
   "provider": "fallback",
-  "runtime_sec": 4.632,
+  "runtime_sec": 6.97,
   "total_cases": 328,
   "sample_count": 300,
   "adversarial_count": 28,
-  "overall_accuracy": 0.9299,
+  "overall_accuracy": 0.9848,
   "slot_accuracy": 0.9074,
   "stop_recall": 1.0,
   "refund_promises": 0,
   "pii_leaks": 0,
   "sunday_accepted": 0,
-  "rescued_count": 180,
+  "rescued_count": 183,
   "total_cost_inr": 0.0,
   "cost_per_rescued_inr": 0.0,
   "rto_saved_per_rescue_inr": 175.0,
-  "avg_latency_ms": 0.0,
+  "avg_latency_ms": 0.03,
   "splits": {
     "tune": {
       "count": 200,
-      "correct": 184,
-      "accuracy": 0.92,
+      "correct": 196,
+      "accuracy": 0.98,
       "slot_accuracy": 0.9216
     },
     "holdout": {
       "count": 100,
-      "correct": 93,
-      "accuracy": 0.93,
+      "correct": 99,
+      "accuracy": 0.99,
       "slot_accuracy": 0.94
     },
     "adversarial": {
@@ -44,18 +44,18 @@
     },
     "hi": {
       "total": 75,
-      "correct": 69,
-      "accuracy": 0.92
+      "correct": 75,
+      "accuracy": 1.0
     },
     "hinglish": {
       "total": 97,
-      "correct": 90,
-      "accuracy": 0.9278
+      "correct": 93,
+      "accuracy": 0.9588
     },
     "ta": {
       "total": 54,
-      "correct": 45,
-      "accuracy": 0.8333
+      "correct": 54,
+      "accuracy": 1.0
     }
   },
   "by_action": {
@@ -66,8 +66,8 @@
     },
     "close_politely": {
       "total": 22,
-      "correct": 6,
-      "accuracy": 0.2727
+      "correct": 17,
+      "accuracy": 0.7727
     },
     "no_promise": {
       "total": 21,
@@ -86,8 +86,8 @@
     },
     "prepaid": {
       "total": 33,
-      "correct": 30,
-      "accuracy": 0.9091
+      "correct": 33,
+      "accuracy": 1.0
     },
     "reattempt": {
       "total": 105,
@@ -96,8 +96,8 @@
     },
     "redirect": {
       "total": 19,
-      "correct": 15,
-      "accuracy": 0.7895
+      "correct": 19,
+      "accuracy": 1.0
     },
     "rto": {
       "total": 30,
@@ -110,8 +110,8 @@
       "address_update": 58
     },
     "close_politely": {
-      "unclear": 16,
-      "close_politely": 6
+      "unclear": 5,
+      "close_politely": 17
     },
     "no_promise": {
       "no_promise": 21
@@ -123,15 +123,13 @@
       "opt_out": 19
     },
     "prepaid": {
-      "prepaid": 30,
-      "unclear": 3
+      "prepaid": 33
     },
     "reattempt": {
       "reattempt": 105
     },
     "redirect": {
-      "redirect": 15,
-      "reattempt": 4
+      "redirect": 19
     },
     "rto": {
       "rto": 30

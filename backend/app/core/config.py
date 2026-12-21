@@ -25,10 +25,35 @@ class Settings(BaseSettings):
     SARVAM_API_KEY: str = ""
     FERNET_KEY: Optional[str] = None
     ENABLE_EVAL_HOOKS: bool = True
+    AUTO_SYNC_INITIAL_NDRS: bool = True
     TMS_RATE_LIMIT_RPM: int = 27
+    DATABASE_URL: str = ""
     DB_PATH: str = "backend/data/ndr.db"
     AVG_RTO_COST_INR: float = 175.0
     EVAL_SYNC_DEADLINE_SEC: float = 25.0
+
+    def is_postgres(self) -> bool:
+        url = (self.DATABASE_URL or "").strip().lower()
+        return url.startswith("postgresql://") or url.startswith("postgres://") or url.startswith("postgresql+asyncpg://")
+
+    def db_backend(self) -> str:
+        return "postgres" if self.is_postgres() else "sqlite"
+
+    def normalized_postgres_url(self) -> str:
+        import urllib.parse
+
+        url = (self.DATABASE_URL or "").strip()
+        if not url:
+            return url
+        p = urllib.parse.urlparse(url)
+        qs = urllib.parse.parse_qs(p.query)
+        qs.pop("sslmode", None)
+        qs.pop("channel_binding", None)
+        new_q = urllib.parse.urlencode(qs, doseq=True)
+        return urllib.parse.urlunparse(("postgresql+asyncpg", p.netloc, p.path, p.params, new_q, p.fragment))
+
+    def raw_asyncpg_dsn(self) -> str:
+        return self.normalized_postgres_url().replace("postgresql+asyncpg://", "postgresql://", 1)
 
     def resolved_db_path(self) -> Path:
         p = Path(self.DB_PATH)

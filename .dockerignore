@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+__pycache__
+*.pyc
+*.pyo
+*.db
+*.db-wal
+*.db-shm
+backend/.venv
+frontend/node_modules
+frontend/dist
+.pytest_cache
+*.log
+data/pilot_pack/dellivery_pack_v1.1.zip

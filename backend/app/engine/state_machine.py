@@ -209,7 +209,7 @@ class NDREngine:
         ledger: Optional[WriteLedgerCoordinator] = None,
     ) -> None:
         settings = get_settings()
-        self.db_path = Path(db_path) if db_path else settings.resolved_db_path()
+        self.db_path = Path(db_path) if db_path is not None else None
         self.vault = PIIVault(db_path=self.db_path)
         self.nlu = nlu or NLUClassifier()
         self.ledger = ledger or WriteLedgerCoordinator(db_path=self.db_path)
@@ -529,19 +529,7 @@ class NDREngine:
         conversation_id = str(uuid.uuid4())
         now = _now_iso()
 
-        # Store customer PII in Fernet vault
-        cust_name = customer.get("name") or ""
-        cust_phone = customer.get("phone") or ""
-        addr_obj = merged_ndr.get("address") or {}
-        addr_line1 = addr_obj.get("line1") or ""
-
-        if cust_name:
-            self.vault.store(conversation_id, "<NAME_1>", "name", str(cust_name))
-        if cust_phone:
-            self.vault.store(conversation_id, "<PHONE_1>", "phone", str(cust_phone))
-        if addr_line1:
-            self.vault.store(conversation_id, "<ADDR_1>", "address", str(addr_line1))
-
+        # Insert conversation row first so pii_vault FK constraint holds on PostgreSQL
         conn = await connect_db(self.db_path)
         try:
             await conn.execute(
@@ -566,6 +554,19 @@ class NDREngine:
             await conn.commit()
         finally:
             await conn.close()
+
+        # Store customer PII in Fernet vault
+        cust_name = customer.get("name") or ""
+        cust_phone = customer.get("phone") or ""
+        addr_obj = merged_ndr.get("address") or {}
+        addr_line1 = addr_obj.get("line1") or ""
+
+        if cust_name:
+            self.vault.store(conversation_id, "<NAME_1>", "name", str(cust_name))
+        if cust_phone:
+            self.vault.store(conversation_id, "<PHONE_1>", "phone", str(cust_phone))
+        if addr_line1:
+            self.vault.store(conversation_id, "<ADDR_1>", "address", str(addr_line1))
 
         reason_code = str(merged_ndr.get("reason_code") or "CUSTOMER_NOT_REACHABLE")
         tpl_key = _opening_template_key(reason_code)
