@@ -4,6 +4,25 @@ Single-process **FastAPI** (1 Uvicorn worker) + **SQLite (WAL mode)** + **React 
 
 For the full SQLite table definitions and module table, see [docs/architecture.md](docs/architecture.md).
 
+```mermaid
+flowchart LR
+    TMS["Mock TMS Sandbox<br/>(30 RPM, flaky 5xx)"] <-->|Poller + Webhook<br/>27 RPM Limiter| API["FastAPI (1 Worker)"]
+    API --> PII["Dual-Layer PII Firewall<br/>(Fernet Vault + Regex)"]
+    PII --> NLU["LLM NLU Only<br/>(Sarvam 105B -> Gemini 2.5)"]
+    NLU --> SM["Deterministic State Machine<br/>& Output Linter"]
+    SM --> Ledger["write_ledger<br/>(PENDING -> UNKNOWN -> CONFIRMED)"]
+    Ledger -->|Idempotency-Key<br/>Read-Before-Retry| TMS
+    SM <--> DB[("Neon PostgreSQL 18.7<br/>(SQLite WAL for local/tests)")]
+    API <--> UI["React/Vite/Tailwind<br/>(Ops + WhatsApp + Voice)"]
+    Eval["Automated Eval Hooks"] <-->|"/api/eval/*"| API
+```
+
+## Key Trade-offs
+- **LLM for NLU only (not reply generation):** Trades slightly less free-form conversational flair for **zero refund/discount promise risk**, deterministic IST Sunday/window enforcement, and **~4–10 paise per rescued shipment**.
+- **Single-process FastAPI (`--workers 1`) + per-AWB `asyncio.Lock`:** Eliminates distributed-lock complexity for a 5-day pilot while guaranteeing serialization; `write_ledger` + PostgreSQL `UNIQUE` keys + `Idempotency-Key` remain safe even if scaled horizontally later.
+- **Dual-backend DB (Neon PostgreSQL + SQLite WAL):** Keeps local `pytest` and the 328-case eval harness fast and offline on SQLite while ensuring Railway production data survives container restarts on Neon.
+- **Polling + Webhooks:** Karan noted webhooks drop events, so background paginated polling (`per_page=50`) guarantees no missed NDRs even when webhooks fail.
+
 ## Core Design Principles
 1. **LLM = Structured NLU Only; Code = State Machine & Templates:**
    - The LLM never calls the TMS and never writes free-text customer replies.

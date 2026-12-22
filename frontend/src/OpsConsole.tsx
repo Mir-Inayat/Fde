@@ -219,7 +219,7 @@ export function OpsConsole() {
   const isHumanOwner = detail?.conversation.owner === 'human';
 
   return (
-    <div className="flex h-full flex-col gap-4 overflow-hidden p-4">
+    <div className="flex flex-col gap-3 p-3 sm:gap-4 sm:p-4 lg:h-full lg:overflow-hidden">
       {/* KPI Strip */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         <KpiCard
@@ -329,7 +329,7 @@ export function OpsConsole() {
       {/* Main Split View */}
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left: NDR Queue Table */}
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1f2937] bg-[#121821] lg:col-span-5">
+        <div className="flex max-h-[42vh] min-h-[220px] flex-col overflow-hidden rounded-xl border border-[#1f2937] bg-[#121821] lg:col-span-5 lg:max-h-none lg:min-h-0">
           <div className="flex items-center justify-between border-b border-[#1f2937] px-4 py-2.5">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               NDR Queue ({items.length})
@@ -407,7 +407,7 @@ export function OpsConsole() {
         </div>
 
         {/* Right: Detail Split Drawer */}
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1f2937] bg-[#121821] lg:col-span-7">
+        <div className="flex min-h-[420px] flex-col overflow-hidden rounded-xl border border-[#1f2937] bg-[#121821] lg:col-span-7 lg:min-h-0">
           {!detail && (
             <div className="flex h-full items-center justify-center p-8 text-sm text-slate-500">
               {loadingDetail ? 'Loading shipment details...' : 'Select an NDR conversation from the queue.'}

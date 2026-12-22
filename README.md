@@ -73,3 +73,25 @@ PYTHONPATH=backend backend/.venv/bin/python eval/run_eval.py --provider fallback
 
 ### 5. Brand Policies & 328-Case Eval Scorecard (Confusion Matrix)
 ![Brands and Eval Scorecard](docs/screenshots/05_brands_and_eval.png)
+
+## Feature Status
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| **M1** Discovery note (`docs/discovery.md`, max 2 pages) | Done | `docs/discovery.md` |
+| **M2** TMS client (retries, backoff, 27 RPM limiter, pagination, idempotent writes) | Done | `backend/app/tms/*`, `test_tms_reliability.py` |
+| **M3** Multilingual conversation agent (EN / Hinglish / HI / TA, slot/address/PIN/prepaid/confirm/reminder/refusal) | Done | `backend/app/engine/*`, `eval/results.json` |
+| **M4** TMS write-back + full per-shipment timeline | Done | Verified live against Mock TMS (`DLVS3499BFC5`) |
+| **M5** Ops console (filters, conversation view, atomic human takeover, metrics) | Done | Live React/Vite/Tailwind UI (desktop + mobile) |
+| **M6** Safety (zero-PII firewall, output linter, `STOP` opt-out) | Done | `0` PII leaks, `0` refund promises, `100%` STOP recall |
+| **G1** Eval harness on 300 sample conversations + ₹/rescued shipment | Done | `eval/run_eval.py` (328 cases incl. 28 adversarial) |
+| **G2** Per-brand config (tone, allowed actions, languages) | Done | `data/brand_configs.yaml` + DB CRUD |
+| **Bonus** Voice fallback modal, pincode serviceability check, native HI/TA script replies | Done | `backend/app/voice/routes.py`, `VoiceModal.tsx` |
+
+## Test Access / Demo Flow
+- No login required on the live demo URL (`https://ndr-rescue-production.up.railway.app`).
+- Open **WhatsApp Simulator** → click **`+ New Sandbox NDR`** to spin up a fresh shipment and chat live in EN / Hinglish / HI / TA while inspecting the **PII Firewall Inspector**.
+- Automated eval hooks enabled via `ENABLE_EVAL_HOOKS=true`: `POST /api/eval/conversations` and `POST /api/eval/conversations/{id}/messages`.
+
+## AI Usage Log
+- **Architecture & Scaffolding:** Used Antigravity AI coding assistant to draft boilerplate, parallel module implementations, and Playwright Visual QA scripts under strict human-specified constraints (`LLM = NLU JSON only`, `write_ledger` read-before-retry, zero-PII firewall).
+- **Live Verification & Debugging:** All bugs caught via tests and live probes (Gemini `2.0-flash` 404 → `2.5-flash`, Sarvam `sarvam-105b-conversations` → `sarvam-105b`, Neon PostgreSQL FK insertion order, duplicate FastAPI router prefixes, frontend `write_ledger` vs `ledger` normalization, React Error #31 timeline object rendering, and `masked_text` inspector field) were verified directly against live endpoints and rebuilt.
