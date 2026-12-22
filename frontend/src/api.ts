@@ -52,13 +52,21 @@ export const api = {
     return request<MetricsResponse>('/api/ops/metrics');
   },
 
-  listConversations(filters: ConversationFilters = {}): Promise<{ items: ConversationSummary[] }> {
+  async listConversations(filters: ConversationFilters = {}): Promise<{ items: ConversationSummary[] }> {
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([k, v]) => {
       if (v && v.trim() !== '') params.set(k, v.trim());
     });
     const qs = params.toString();
-    return request<{ items: ConversationSummary[] }>(`/api/ops/conversations${qs ? `?${qs}` : ''}`);
+    const raw = await request<{ items: Array<ConversationSummary & { active_lang?: string }> }>(
+      `/api/ops/conversations${qs ? `?${qs}` : ''}`,
+    );
+    return {
+      items: (raw.items ?? []).map((item) => ({
+        ...item,
+        lang: item.lang ?? item.active_lang ?? 'en',
+      })),
+    };
   },
 
   async getConversation(id: string): Promise<ConversationDetailResponse> {

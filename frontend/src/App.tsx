@@ -32,27 +32,29 @@ export default function App() {
                 Pilot v1
               </span>
             </div>
-            <p className="truncate text-[10px] text-slate-400">
-              Multilingual AI Rescue · Zero-PII Firewall · Idempotent TMS Ledger
+            <p className="text-[10px] leading-tight text-slate-400 sm:truncate">
+              Multilingual AI Rescue · Zero-PII · Idempotent TMS
             </p>
           </div>
         </div>
 
         {/* 3-Tab Switcher */}
-        <nav className="flex w-full items-center gap-1 overflow-x-auto rounded-xl border border-[#1f2937] bg-[#0b0f14] p-1 sm:w-auto">
+        <nav className="flex w-full items-center gap-1 rounded-xl border border-[#1f2937] bg-[#0b0f14] p-1 sm:w-auto">
           {TABS.map((t) => {
             const active = activeTab === t.key;
+            const shortLabel = t.key === 'ops' ? 'Ops' : t.key === 'whatsapp' ? 'WhatsApp' : 'Brands & Eval';
             return (
               <button
                 key={t.key}
                 onClick={() => setActiveTab(t.key)}
-                className={`flex-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition sm:flex-none sm:px-3.5 sm:text-xs ${
+                className={`flex-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-medium transition sm:flex-none sm:px-3.5 sm:text-xs ${
                   active
                     ? 'bg-[#86bc25] font-semibold text-[#0b0f14] shadow-sm'
                     : 'text-slate-400 hover:bg-[#17202c] hover:text-slate-200'
                 }`}
               >
-                {t.label}
+                <span className="sm:hidden">{shortLabel}</span>
+                <span className="hidden sm:inline">{t.label}</span>
               </button>
             );
           })}

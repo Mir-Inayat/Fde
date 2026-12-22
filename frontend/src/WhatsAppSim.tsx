@@ -370,7 +370,7 @@ export function WhatsAppSim() {
                 Live comparison: raw customer input vs. masked LLM tokens
               </p>
             </div>
-            <span className="rounded border border-[#86bc25]/40 bg-[#86bc25]/15 px-2 py-0.5 font-mono-id text-[10px] font-semibold text-[#a9e34b]">
+            <span className="shrink-0 whitespace-nowrap rounded border border-[#86bc25]/40 bg-[#86bc25]/15 px-2 py-0.5 font-mono-id text-[10px] font-semibold text-[#a9e34b]">
               ZERO-PII
             </span>
           </div>
